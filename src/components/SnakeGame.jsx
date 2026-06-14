@@ -13,7 +13,10 @@ function SnakeGame() {
   const [buttonText, setButtonText] = useState('Start');
 
   const canvasRef = useRef(null);
-  
+  const touchStartRef = useRef(null);
+  const touchEndRef = useRef(null);
+  const SWIPE_THRESHOLD = 30;
+
   // Physics engine properties held in mutable refs to avoid stale closures in the interval loop
   const snakeRef = useRef([{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }]);
   const dirRef = useRef({ x: 1, y: 0 });
@@ -176,6 +179,54 @@ function SnakeGame() {
     };
   }, []);
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const handleTouchStart = (e) => {
+      const touch = e.touches[0];
+      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+      touchEndRef.current = null;
+    };
+
+    const handleTouchMove = (e) => {
+      const touch = e.touches[0];
+      touchEndRef.current = { x: touch.clientX, y: touch.clientY };
+    };
+
+    const handleTouchEnd = () => {
+      if (!runningRef.current || !touchStartRef.current || !touchEndRef.current) return;
+      const deltaX = touchEndRef.current.x - touchStartRef.current.x;
+      const deltaY = touchEndRef.current.y - touchStartRef.current.y;
+      if (Math.abs(deltaX) < SWIPE_THRESHOLD && Math.abs(deltaY) < SWIPE_THRESHOLD) return;
+
+      const dir = dirRef.current;
+      if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        if (deltaX > 0 && dir.x !== -1) {
+          nextDirRef.current = { x: 1, y: 0 };
+        } else if (deltaX < 0 && dir.x !== 1) {
+          nextDirRef.current = { x: -1, y: 0 };
+        }
+      } else {
+        if (deltaY > 0 && dir.y !== -1) {
+          nextDirRef.current = { x: 0, y: 1 };
+        } else if (deltaY < 0 && dir.y !== 1) {
+          nextDirRef.current = { x: 0, y: -1 };
+        }
+      }
+    };
+
+    canvas.addEventListener('touchstart', handleTouchStart, { passive: true });
+    canvas.addEventListener('touchmove', handleTouchMove, { passive: true });
+    canvas.addEventListener('touchend', handleTouchEnd);
+
+    return () => {
+      canvas.removeEventListener('touchstart', handleTouchStart);
+      canvas.removeEventListener('touchmove', handleTouchMove);
+      canvas.removeEventListener('touchend', handleTouchEnd);
+    };
+  }, []);
+
   // Update canvas when tab collapses/expands
   useEffect(() => {
     if (!collapsed) {
@@ -214,7 +265,7 @@ function SnakeGame() {
           </button>
         </div>
         <canvas ref={canvasRef} id="snakeCanvas" width={CANVAS_SIZE} height={CANVAS_SIZE}></canvas>
-        <p className="snake-hint">Arrow keys or WASD to move</p>
+        <p className="snake-hint">Arrow keys / WASD / swipe to move</p>
       </div>
     </div>
   );
