@@ -24,7 +24,6 @@ dist-ssr
 *.sw?
 
 # Exclude old static site files—not part of the React project
-/index.html
 /style.css
 /script.js
 /backup/
