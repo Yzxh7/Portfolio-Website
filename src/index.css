@@ -332,6 +332,97 @@ ul { list-style: none; }
     background: linear-gradient(to bottom, var(--white-muted), transparent);
 }
 
+@media (max-width: 960px) {
+    .nav-inner {
+        gap: 1rem;
+    }
+    .nav-links {
+        display: none;
+    }
+    .hamburger {
+        display: flex;
+    }
+    .hero {
+        padding: 5rem 1.25rem 3rem;
+    }
+    .hero-columns {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    .hero-right {
+        justify-content: center;
+    }
+    .hero-profile {
+        width: min(100%, 420px);
+        margin: 0 auto;
+    }
+    .profile-photo {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+    }
+    .terminal-body {
+        padding: 1.5rem;
+    }
+    .hero-scroll-hint {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .section-inner {
+        padding: 0 1.25rem;
+    }
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    .stat-row,
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+    .project-item {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero {
+        padding: 4rem 1rem 2.5rem;
+    }
+    .nav-inner {
+        padding: 0;
+    }
+    .hero-eyebrow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    .hero-left {
+        gap: 1.5rem;
+    }
+    .terminal-body {
+        padding: 1.25rem;
+    }
+    .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .btn-primary,
+    .btn-ghost,
+    .btn-icon {
+        width: 100%;
+    }
+    .btn-icon {
+        justify-content: center;
+    }
+    .hero-scroll-hint {
+        bottom: 2rem;
+    }
+    .t-output {
+        font-size: clamp(1.75rem, 6vw, 2.4rem);
+    }
+}
+
 /* ===== ABOUT ===== */
 .about { padding: 8rem 2rem; background: var(--black-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; margin-top: 1rem; align-items: start; }

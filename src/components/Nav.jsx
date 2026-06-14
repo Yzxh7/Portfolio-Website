@@ -32,7 +32,7 @@ function Nav() {
     <>
       {/* NAV */}
       <nav id="nav" className={isScrolled ? 'scrolled' : ''}>
-        <div class="nav-inner">
+        <div className="nav-inner">
           <a href="#home" className="nav-logo" onClick={closeMenu}>
             YG<span className="cursor-blink">_</span>
           </a>
